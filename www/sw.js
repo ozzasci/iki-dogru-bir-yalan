@@ -6,4 +6,4 @@ self.addEventListener('activate', function (e) {
     }).then(function () { return self.clients.claim(); })
   );
 });
-self.addEventListener('fetch', function (e) { return; });
+self.addEventListener('fetch', function () { return; });

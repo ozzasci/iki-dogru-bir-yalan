@@ -7,7 +7,7 @@
   <title>ki Doğru Bir Yalan</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="style.css?v=132">
+  <link rel="stylesheet" href="style.css?v=133">
 </head>
 <body>
   <canvas id="konfeti-canvas" aria-hidden="true"></canvas>
@@ -19,7 +19,7 @@
       <div class="yan-menu-ust">
         <div>
           <div class="yan-menu-baslik">Menü &amp; Kategoriler</div>
-          <div class="yan-menu-alt">ki Doğru Bir Yalan · <span id="yan-menu-surum">v1.3.2</span></div>
+          <div class="yan-menu-alt">ki Doğru Bir Yalan · <span id="yan-menu-surum">v1.3.3</span></div>
         </div>
         <button id="btn-yan-menu-kapat" onclick="window._menuKapat&&window._menuKapat()" class="ikon-btn" type="button" aria-label="Menüyü Kapat">✕</button>
       </div>
@@ -65,7 +65,7 @@
       <header class="menu-ust">
         <div class="menu-sol">
           <button id="btn-yan-menu" onclick="window._menuAc&&window._menuAc()" class="ikon-btn ikon-menu" type="button" aria-label="Menü Aç" title="Menü ve Kategoriler">☰</button>
-          <div class="rozet-kucuk">lginç Bilgiler · <span id="menu-surum-rozet">v1.3.2</span></div>
+          <div class="rozet-kucuk">lginç Bilgiler · <span id="menu-surum-rozet">v1.3.3</span></div>
         </div>
         <div class="ikon-butonlar">
           <button id="btn-ses" class="ikon-btn" type="button" aria-label="Ses" title="Ses Aç/Kapat">🔊</button>
@@ -339,7 +339,7 @@
       <div class="modal-bolum">
         <div class="panel-ust-satir" style="margin-bottom:6px">
           <div class="panel-etiket" style="margin-bottom:0">🚀 Uygulama Sürümü (Releases)</div>
-          <span id="modal-surum-etiket" class="rozet-sayac">v1.3.2</span>
+          <span id="modal-surum-etiket" class="rozet-sayac">v1.3.3</span>
         </div>
         <div class="iki-sutun">
           <button id="btn-surum-kontrol" class="ikincil-btn" type="button">Sürümü Kontrol Et</button>
@@ -429,6 +429,94 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-  <script src="app.js?v=132"></script>
+  <script src="app.js?v=133"></script>
+<style id="idby-core-css">
+.app { padding-top: max(36px, calc(16px + env(safe-area-inset-top))) !important; }
+#yan-menu-kap { position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; z-index: 9990 !important; }
+#yan-menu-kap:not(.acik) { display: none !important; pointer-events: none !important; }
+#yan-menu-kap.acik { display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+#yan-menu-kap.acik #yan-menu { transform: translateX(0) !important; -webkit-transform: translateX(0) !important; }
+.modal-arka { position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; z-index: 9995 !important; }
+.modal-arka:not(.hidden) { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+</style>
+<script id="idby-core-ui">
+(function(){
+  function g(id){ return document.getElementById(id); }
+  function bul(el, liste){
+    while(el && el !== document){
+      if(el.id && liste.indexOf(el.id) !== -1) return el.id;
+      el = el.parentNode;
+    }
+    return '';
+  }
+  function menuKapat(){
+    var k = g('yan-menu-kap');
+    if(k){ k.classList.remove('acik'); k.setAttribute('aria-hidden','true'); }
+  }
+  function menuAc(){
+    var k = g('yan-menu-kap');
+    if(!k){ alert('yan-menu-kap bulunamadi'); return; }
+    k.classList.remove('hidden'); k.classList.add('acik'); k.setAttribute('aria-hidden','false');
+  }
+  function modalAc(id){
+    menuKapat();
+    var m = g(id);
+    if(!m){ alert(id + ' bulunamadi'); return; }
+    if(id === 'modal-ai'){
+      try {
+        var ay = JSON.parse(localStorage.getItem('idby_ayarlar_v1') || '{}');
+        if(g('ai-key') && ay.aiKey && !g('ai-key').value) g('ai-key').value = ay.aiKey;
+        if(g('ai-model') && ay.aiModel) g('ai-model').value = ay.aiModel;
+      } catch(_){}
+    }
+    m.classList.remove('hidden');
+  }
+  function modalKapat(id){
+    var m = g(id);
+    if(m) m.classList.add('hidden');
+  }
+  window._menuAc = menuAc;
+  window._menuKapat = menuKapat;
+  window._aiAc = function(){ modalAc('modal-ai'); };
+  window._profilAc = function(){ modalAc('modal-profil'); };
+  window._soruAc = function(){ modalAc('modal-soru'); };
+
+  if(g('btn-ai-key-goster')) g('btn-ai-key-goster').onclick = null;
+
+  document.addEventListener('click', function(e){
+    var id = bul(e.target, [
+      'btn-yan-menu','aktif-filtre-btn','btn-yan-menu-kapat','yan-menu-arka','btn-filtre-uygula',
+      'btn-ai-modal','btn-ai-kart','btn-menu-ai','btn-ai-kapat','btn-ai-key-goster','btn-ai-key-kaydet',
+      'btn-menu-profil','btn-menu-profil-kart','btn-profil-kapat',
+      'btn-soru-modal','btn-menu-ayar','btn-modal-kapat'
+    ]);
+    if(!id){
+      if(e.target && (e.target.id==='modal-ai' || e.target.id==='modal-profil' || e.target.id==='modal-soru')) modalKapat(e.target.id);
+      return;
+    }
+    if(id==='btn-yan-menu' || id==='aktif-filtre-btn'){ menuAc(); }
+    else if(id==='btn-yan-menu-kapat' || id==='yan-menu-arka' || id==='btn-filtre-uygula'){ menuKapat(); }
+    else if(id==='btn-ai-modal' || id==='btn-ai-kart' || id==='btn-menu-ai'){ modalAc('modal-ai'); }
+    else if(id==='btn-ai-kapat'){ modalKapat('modal-ai'); }
+    else if(id==='btn-menu-profil' || id==='btn-menu-profil-kart'){ modalAc('modal-profil'); }
+    else if(id==='btn-profil-kapat'){ modalKapat('modal-profil'); }
+    else if(id==='btn-soru-modal' || id==='btn-menu-ayar'){ modalAc('modal-soru'); }
+    else if(id==='btn-modal-kapat'){ modalKapat('modal-soru'); }
+    else if(id==='btn-ai-key-goster'){
+      var inp = g('ai-key');
+      if(inp) inp.type = (inp.type === 'password') ? 'text' : 'password';
+    }
+    else if(id==='btn-ai-key-kaydet'){
+      try {
+        var ay = JSON.parse(localStorage.getItem('idby_ayarlar_v1') || '{}');
+        if(g('ai-key')) ay.aiKey = g('ai-key').value.trim();
+        if(g('ai-model')) ay.aiModel = g('ai-model').value;
+        localStorage.setItem('idby_ayarlar_v1', JSON.stringify(ay));
+        if(g('ai-durum')) g('ai-durum').textContent = 'API anahtari kaydedildi!';
+      } catch(_){}
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

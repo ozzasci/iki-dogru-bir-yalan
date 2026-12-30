@@ -205,3 +205,66 @@ body.tema-ozel { --tema-renk: #3b0764; }
 .modal-bolum { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
 .iki-sutun { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: #0f172a; border: 1px solid rgba(148,163,184,0.35); color: #f8fafc; padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.45); z-index: 95; max-width: 92vw; text-align: center; }
+
+/* Yan Menu ve Aktif Filtre Cubugu */
+.menu-sol { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ikon-menu { font-size: 1.25rem; font-weight: 800; border-color: rgba(96,165,250,0.4); }
+.aktif-filtre-btn {
+  width: 100%; border: 1px solid rgba(96,165,250,0.34);
+  background: linear-gradient(135deg, rgba(59,130,246,0.16), var(--surface));
+  color: var(--text); border-radius: 15px; padding: 11px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  cursor: pointer; text-align: left; transition: transform 0.12s ease;
+}
+.aktif-filtre-btn:active { transform: scale(0.985); }
+.filtre-sol { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.filtre-ikon { font-size: 1.25rem; flex-shrink: 0; }
+.filtre-yazi { display: flex; flex-direction: column; min-width: 0; }
+.filtre-yazi small { font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+.filtre-yazi strong { font-size: 0.9rem; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.filtre-sag { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.filtre-adet { background: rgba(59,130,246,0.24); color: #93c5fd; font-size: 0.74rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; }
+
+.yan-menu-kap {
+  position: fixed; inset: 0; z-index: 75;
+  pointer-events: none; visibility: hidden;
+  transition: visibility 0.25s ease;
+}
+.yan-menu-kap.acik { pointer-events: auto; visibility: visible; }
+.yan-menu-arka {
+  position: absolute; inset: 0;
+  background: rgba(2,6,23,0.72); backdrop-filter: blur(4px);
+  opacity: 0; transition: opacity 0.25s ease;
+}
+.yan-menu-kap.acik .yan-menu-arka { opacity: 1; }
+.yan-menu {
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: min(85vw, 330px); background: #0f172a;
+  border-right: 1px solid var(--border);
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 15px; overflow-y: auto;
+  transform: translateX(-102%);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 12px 0 36px rgba(0,0,0,0.5);
+}
+.yan-menu-kap.acik .yan-menu { transform: translateX(0); }
+.yan-menu-ust { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.yan-menu-baslik { font-size: 1.05rem; font-weight: 900; color: #f8fafc; }
+.yan-menu-alt { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+.yan-menu-bolum { display: flex; flex-direction: column; gap: 8px; }
+.kat-listesi { display: flex; flex-direction: column; gap: 7px; }
+.kat-satir {
+  width: 100%; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); border-radius: 13px; padding: 10px 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 0.88rem; font-weight: 600; cursor: pointer; text-align: left;
+  transition: all 0.15s ease;
+}
+.kat-satir:active { transform: scale(0.98); }
+.kat-satir.aktif { background: rgba(59,130,246,0.22); border-color: #60a5fa; color: #fff; }
+.kat-satir-sol { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.kat-satir-ad { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kat-sayi { font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); flex-shrink: 0; }
+.kat-satir.aktif .kat-sayi { background: #3b82f6; color: #fff; }
+.yan-menu-kisayol { border-top: 1px solid var(--border); padding-top: 13px; margin-top: auto; }
+.menu-aksiyon-btn { text-align: left; font-size: 0.88rem; padding: 11px 13px; }

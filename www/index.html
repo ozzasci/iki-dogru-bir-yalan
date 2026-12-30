@@ -12,16 +12,70 @@
 <body>
   <canvas id="konfeti-canvas" aria-hidden="true"></canvas>
 
+  <!-- KAYAR YAN MENÜ (KATEGOR & ZORLUK) -->
+  <div id="yan-menu-kap" class="yan-menu-kap" aria-hidden="true">
+    <div id="yan-menu-arka" class="yan-menu-arka"></div>
+    <aside id="yan-menu" class="yan-menu" aria-label="Kategori ve Oyun Menüsü">
+      <div class="yan-menu-ust">
+        <div>
+          <div class="yan-menu-baslik">Menü &amp; Kategoriler</div>
+          <div class="yan-menu-alt">ki Doğru Bir Yalan · <span id="yan-menu-surum">v1.2.0</span></div>
+        </div>
+        <button id="btn-yan-menu-kapat" class="ikon-btn" aria-label="Menüyü Kapat">✕</button>
+      </div>
+
+      <div class="yan-menu-bolum">
+        <div class="panel-etiket">Kategoriler</div>
+        <div id="kategori-chipler" class="kat-listesi"></div>
+      </div>
+
+      <div class="yan-menu-bolum">
+        <div class="panel-etiket">Zorluk Seviyesi</div>
+        <div id="zorluk-chipler" class="chip-grup">
+          <button class="chip aktif" data-zorluk="hepsi">Hepsi</button>
+          <button class="chip" data-zorluk="kolay">Kolay</button>
+          <button class="chip" data-zorluk="orta">Orta</button>
+          <button class="chip" data-zorluk="zor">Zor</button>
+        </div>
+      </div>
+
+      <button id="btn-filtre-uygula" class="ana-btn">Seçimi Uygula (0 soru)</button>
+
+      <div class="yan-menu-bolum yan-menu-kisayol">
+        <div class="panel-etiket">Hızlı Erişim</div>
+        <button id="btn-menu-ai" class="ikincil-btn menu-aksiyon-btn">🤖 Sonsuz AI Soru Üretici</button>
+        <button id="btn-menu-ayar" class="ikincil-btn menu-aksiyon-btn">⚙️ Soru Havuzu &amp; Güncelleme</button>
+      </div>
+    </aside>
+  </div>
+
   <div class="app">
     <section id="ekran-menu" class="ekran">
       <header class="menu-ust">
-        <div class="rozet-kucuk">lginç Bilgiler</div>
+        <div class="menu-sol">
+          <button id="btn-yan-menu" class="ikon-btn ikon-menu" aria-label="Menü Aç" title="Kategori Menüsü">☰</button>
+          <div class="rozet-kucuk">lginç Bilgiler · <span id="menu-surum-rozet">v1.2.0</span></div>
+        </div>
         <div class="ikon-butonlar">
           <button id="btn-ses" class="ikon-btn" aria-label="Ses" title="Ses Aç/Kapat">🔊</button>
           <button id="btn-ai-modal" class="ikon-btn ikon-ai" aria-label="Yapay Zeka Soru Üretici" title="AI Sonsuz Mod">🤖</button>
-          <button id="btn-soru-modal" class="ikon-btn" aria-label="Soru Yönetimi ve Senkron" title="Soru Ekle / GitHub Senkron">⚙️</button>
+          <button id="btn-soru-modal" class="ikon-btn" aria-label="Soru Yönetimi ve Sürüm" title="Soru Ekle / Sürüm Kontrolü">⚙️</button>
         </div>
       </header>
+
+      <div id="guncelleme-banner" class="guncelleme-banner hidden">
+        <div class="guncelleme-sol">
+          <span class="guncelleme-ikon">🚀</span>
+          <div class="guncelleme-metin">
+            <strong>Yeni APK Sürümü Hazır!</strong>
+            <small id="banner-surum-yazi">v1.3.0 indirilebilir</small>
+          </div>
+        </div>
+        <div class="guncelleme-sag">
+          <a id="btn-banner-indir" class="banner-indir-btn" href="#" target="_blank" rel="noopener">ndir</a>
+          <button id="btn-banner-kapat" class="banner-kapat-btn" aria-label="Kapat">✕</button>
+        </div>
+      </div>
 
       <div class="hero">
         <h1 class="baslik">ki Doğru<br><span class="vurgu">Bir Yalan</span></h1>
@@ -34,17 +88,19 @@
         <div class="ist-kart"><span class="ist-deger" id="stat-soru">0</span><span class="ist-etiket">Soru Havuzu</span></div>
       </div>
 
-      <div class="panel">
-        <div class="panel-etiket">Kategori</div>
-        <div id="kategori-chipler" class="chip-grup"></div>
-        <div class="panel-etiket bosluk-ust">Zorluk</div>
-        <div id="zorluk-chipler" class="chip-grup">
-          <button class="chip aktif" data-zorluk="hepsi">Hepsi</button>
-          <button class="chip" data-zorluk="kolay">Kolay</button>
-          <button class="chip" data-zorluk="orta">Orta</button>
-          <button class="chip" data-zorluk="zor">Zor</button>
-        </div>
-      </div>
+      <button id="aktif-filtre-btn" class="aktif-filtre-btn" type="button">
+        <span class="filtre-sol">
+          <span class="filtre-ikon">📂</span>
+          <span class="filtre-yazi">
+            <small>Aktif Kategori &amp; Zorluk</small>
+            <strong id="aktif-filtre-metin">Tümü · Tüm Zorluklar</strong>
+          </span>
+        </span>
+        <span class="filtre-sag">
+          <span id="aktif-filtre-adet" class="filtre-adet">0 soru</span>
+          <span class="mod-ok">›</span>
+        </span>
+      </button>
 
       <div class="mod-listesi">
         <button id="btn-klasik" class="mod-btn mod-klasik">
@@ -198,11 +254,11 @@
     </section>
   </div>
 
-  <!-- AYARLAR / SORU HAVUZU / GITHUB SENKRON MODALI -->
+  <!-- AYARLAR / SORU HAVUZU / GITHUB SENKRON VE SURUM MODALI -->
   <div id="modal-soru" class="modal-arka hidden">
     <div class="modal-kutu">
       <div class="modal-ust">
-        <h3>Soru Havuzu &amp; GitHub Senkron</h3>
+        <h3>Soru Havuzu &amp; Güncelleme</h3>
         <button id="btn-modal-kapat" class="ikon-btn">✕</button>
       </div>
       <p class="yardim-yazi">
@@ -211,18 +267,34 @@
       </p>
 
       <div class="modal-bolum">
-        <div class="panel-etiket">🔄 GitHub Otomatik Soru Güncelleme</div>
-        <p class="yardim-yazi">APK'yı yeniden kurmadan GitHub'a eklediğin soruları çek. Sadece <strong>kullanici/repo</strong> veya doğrudan Raw JSON bağlantısı yaz.</p>
+        <div class="panel-etiket">🔄 GitHub Depo ve Otomatik Soru Güncelleme</div>
+        <p class="yardim-yazi">Hem soru senkronizasyonu hem de yeni APK sürümü kontrolü için <strong>kullanici/repo</strong> yazın.</p>
         <input id="gh-kaynak" class="input" type="text" placeholder="Örn: ozzasci/iki-dogru-bir-yalan">
         <label class="onay-satir bosluk-ust-kucuk">
           <input id="gh-oto" type="checkbox">
-          <span>Uygulama açılınca yeni soruları otomatik kontrol et</span>
+          <span>Açılışta yeni soruları otomatik indir</span>
+        </label>
+        <label class="onay-satir bosluk-ust-kucuk">
+          <input id="surum-oto" type="checkbox">
+          <span>Açılışta yeni APK sürümünü kontrol et (GitHub Releases)</span>
         </label>
         <div class="iki-sutun bosluk-ust-kucuk">
           <button id="btn-gh-kaydet" class="ikincil-btn">Ayarı Kaydet</button>
-          <button id="btn-gh-senkron" class="ana-btn">Şimdi Güncelle</button>
+          <button id="btn-gh-senkron" class="ana-btn">Soruları Güncelle</button>
         </div>
         <p id="gh-durum" class="durum-notu"></p>
+      </div>
+
+      <div class="modal-bolum">
+        <div class="panel-ust-satir" style="margin-bottom:6px">
+          <div class="panel-etiket" style="margin-bottom:0">🚀 Uygulama Sürümü (Releases)</div>
+          <span id="modal-surum-etiket" class="rozet-sayac">v1.2.0</span>
+        </div>
+        <div class="iki-sutun">
+          <button id="btn-surum-kontrol" class="ikincil-btn">Sürümü Kontrol Et</button>
+          <a id="btn-apk-indir" class="ana-btn link-btn hidden" href="#" target="_blank" rel="noopener">Yeni APK ndir</a>
+        </div>
+        <p id="surum-durum" class="durum-notu"></p>
       </div>
 
       <div class="modal-bolum">
@@ -268,10 +340,8 @@
         <button id="btn-ai-kapat" class="ikon-btn">✕</button>
       </div>
       <p class="yardim-yazi">Kendi Gemini API anahtarını cihazında saklayarak istediğin konuda anlık yeni "2 Doğru 1 Yalan" soruları üret. Üretilen sorular internetsiz de kalıcı olur.</p>
-
       <label class="alan-etiket" for="ai-key">Gemini API Anahtarı (yalnızca bu cihazda saklanır)</label>
       <input id="ai-key" class="input" type="password" placeholder="AIza...">
-
       <div class="iki-sutun bosluk-ust-kucuk">
         <div>
           <label class="alan-etiket" for="ai-model">Model</label>
@@ -288,17 +358,14 @@
           </select>
         </div>
       </div>
-
       <label class="alan-etiket bosluk-ust" for="ai-konu">Konu Başlığı</label>
       <input id="ai-konu" class="input" type="text" placeholder="Örn: Osmanlı Tarihi, Futbol, Uzay, Sinema">
-
       <label class="alan-etiket bosluk-ust-kucuk" for="ai-zorluk">Zorluk</label>
       <select id="ai-zorluk" class="input">
         <option value="kolay">Kolay</option>
         <option value="orta" selected>Orta</option>
         <option value="zor">Zor</option>
       </select>
-
       <div class="iki-sutun bosluk-ust-buyuk">
         <button id="btn-ai-key-kaydet" class="ikincil-btn">Anahtarı Kaydet</button>
         <button id="btn-ai-uret" class="ana-btn">Üret ve Oyna ✨</button>

@@ -7,7 +7,7 @@
   <title>ki Doğru Bir Yalan</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="style.css?v=134">
+  <link rel="stylesheet" href="style.css?v=135">
 </head>
 <body>
   <canvas id="konfeti-canvas" aria-hidden="true"></canvas>
@@ -19,7 +19,7 @@
       <div class="yan-menu-ust">
         <div>
           <div class="yan-menu-baslik">Menü &amp; Kategoriler</div>
-          <div class="yan-menu-alt">ki Doğru Bir Yalan · <span id="yan-menu-surum">v1.3.4</span></div>
+          <div class="yan-menu-alt">ki Doğru Bir Yalan · <span id="yan-menu-surum">v1.3.5</span></div>
         </div>
         <button id="btn-yan-menu-kapat" onclick="window._menuKapat&&window._menuKapat()" class="ikon-btn" type="button" aria-label="Menüyü Kapat">✕</button>
       </div>
@@ -57,7 +57,39 @@
         <button id="btn-menu-ai" onclick="window._aiAc&&window._aiAc()" class="ikincil-btn menu-aksiyon-btn" type="button">🤖 Gemini API &amp; Sonsuz Mod</button>
         <button id="btn-menu-ayar" onclick="window._soruAc&&window._soruAc()" class="ikincil-btn menu-aksiyon-btn" type="button">⚙️ Soru Havuzu &amp; Güncelleme</button>
       </div>
-    </aside>
+    
+<section id="api-direkt-bolum" style="width:100%;margin:4px 0 6px;">
+  <details id="ai-direkt-details" style="background:#131c31;border:1px solid rgba(168,85,247,0.55);border-radius:13px;padding:9px 11px;color:#f1f5f9;">
+    <summary style="font-weight:700;font-size:13.5px;cursor:pointer;list-style:none;outline:none;padding:3px 0;color:#e9d5ff;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <span>&#129302; Gemini API &amp; Soru &Uuml;retici</span>
+      <span id="ai-d-ok" style="font-size:11px;color:#c084fc;font-weight:800;">&#9662;</span>
+    </summary>
+    <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;padding-top:9px;border-top:1px solid rgba(148,163,184,0.18);">
+      <label for="ai-d-key" style="font-size:11.5px;font-weight:700;color:#cbd5e1;">Gemini API Anahtar&#305; (cihazda saklan&#305;r)</label>
+      <input id="ai-d-key" type="password" placeholder="AIza..." autocomplete="off" style="width:100%;padding:10px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:13.5px;">
+      <label style="font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input id="ai-d-goster" type="checkbox" style="width:16px;height:16px;"> Anahtar&#305; g&ouml;ster
+      </label>
+      <div style="display:flex;gap:7px;">
+        <select id="ai-d-model" style="flex:1;min-width:0;padding:9px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:12.5px;">
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        </select>
+        <select id="ai-d-adet" style="width:82px;padding:9px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:12.5px;">
+          <option value="5">5 Soru</option>
+          <option value="10">10 Soru</option>
+        </select>
+      </div>
+      <input id="ai-d-konu" type="text" placeholder="Konu (&ouml;rn: Osmanl&#305; Tarihi, Uzay)" style="width:100%;padding:10px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:13.5px;">
+      <div style="display:flex;gap:7px;">
+        <button id="ai-d-kaydet" type="button" style="flex:1;padding:10px;border-radius:11px;border:1px solid #475569;background:#1e293b;color:#f8fafc;font-weight:700;font-size:12.5px;cursor:pointer;">Kaydet</button>
+        <button id="ai-d-uret" type="button" style="flex:1.25;padding:10px;border-radius:11px;border:none;background:#10b981;color:#ffffff;font-weight:800;font-size:12.5px;cursor:pointer;">&Uuml;ret ve Ekle</button>
+      </div>
+      <div id="ai-d-durum" style="font-size:11.5px;color:#93c5fd;min-height:16px;"></div>
+    </div>
+  </details>
+</section>
+</aside>
   </div>
 
   <div class="app">
@@ -65,7 +97,7 @@
       <header class="menu-ust">
         <div class="menu-sol">
           <button id="btn-yan-menu" onclick="window._menuAc&&window._menuAc()" class="ikon-btn ikon-menu" type="button" aria-label="Menü Aç" title="Menü ve Kategoriler">☰</button>
-          <div class="rozet-kucuk">lginç Bilgiler · <span id="menu-surum-rozet">v1.3.4</span></div>
+          <div class="rozet-kucuk">lginç Bilgiler · <span id="menu-surum-rozet">v1.3.5</span></div>
         </div>
         <div class="ikon-butonlar">
           <button id="btn-ses" class="ikon-btn" type="button" aria-label="Ses" title="Ses Aç/Kapat">🔊</button>
@@ -339,7 +371,7 @@
       <div class="modal-bolum">
         <div class="panel-ust-satir" style="margin-bottom:6px">
           <div class="panel-etiket" style="margin-bottom:0">🚀 Uygulama Sürümü (Releases)</div>
-          <span id="modal-surum-etiket" class="rozet-sayac">v1.3.4</span>
+          <span id="modal-surum-etiket" class="rozet-sayac">v1.3.5</span>
         </div>
         <div class="iki-sutun">
           <button id="btn-surum-kontrol" class="ikincil-btn" type="button">Sürümü Kontrol Et</button>
@@ -429,48 +461,21 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-  <script src="app.js?v=134"></script>
+  <script src="app.js?v=135"></script>
+
 <style id="idby-core-css">
 .app { padding-top: max(36px, calc(16px + env(safe-area-inset-top))) !important; }
-#yan-menu-kap { position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; z-index: 9990 !important; }
+#ekran-menu #api-direkt-bolum { display: none !important; }
+#btn-menu-ai { display: none !important; }
+#yan-menu-kap { position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; z-index: 9990 !important; background: transparent !important; }
 #yan-menu-kap:not(.acik) { display: none !important; pointer-events: none !important; }
 #yan-menu-kap.acik { display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-#yan-menu-kap.acik #yan-menu { transform: translateX(0) !important; -webkit-transform: translateX(0) !important; }
+#yan-menu-kap.acik #yan-menu-arka { display: block !important; position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; opacity: 1 !important; cursor: pointer; }
+#yan-menu-kap.acik #yan-menu { position: fixed !important; top: 0 !important; left: 0 !important; bottom: 0 !important; width: min(86vw, 336px) !important; transform: translateX(0) !important; -webkit-transform: translateX(0) !important; visibility: visible !important; opacity: 1 !important; display: flex !important; flex-direction: column !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; padding-bottom: 110px !important; z-index: 9991 !important; }
 .modal-arka { position: fixed !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; z-index: 9995 !important; }
 .modal-arka:not(.hidden) { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
 #ai-direkt-details summary::-webkit-details-marker { display: none; }
 </style>
-
-<section id="api-direkt-bolum" style="width:100%;margin:10px auto 18px;position:relative;z-index:20;">
-  <details id="ai-direkt-details" open style="background:#131c31;border:1.5px solid #a855f7;border-radius:16px;padding:12px 14px;color:#f1f5f9;">
-    <summary style="font-weight:800;font-size:14px;cursor:pointer;list-style:none;outline:none;padding:4px 0;color:#e9d5ff;">
-      &#129302; Gemini API Anahtar&#305; &amp; Sonsuz Soru &Uuml;retici
-    </summary>
-    <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
-      <label for="ai-d-key" style="font-size:12px;font-weight:700;color:#cbd5e1;">Gemini API Anahtar&#305; (sadece bu cihazda saklan&#305;r)</label>
-      <input id="ai-d-key" type="password" placeholder="AIza..." autocomplete="off" style="width:100%;padding:11px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:14px;">
-      <label style="font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:6px;">
-        <input id="ai-d-goster" type="checkbox" style="width:16px;height:16px;"> Anahtar&#305; g&ouml;ster
-      </label>
-      <div style="display:flex;gap:8px;">
-        <select id="ai-d-model" style="flex:1;padding:10px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:13px;">
-          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-        </select>
-        <select id="ai-d-adet" style="width:92px;padding:10px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:13px;">
-          <option value="5">5 Soru</option>
-          <option value="10">10 Soru</option>
-        </select>
-      </div>
-      <input id="ai-d-konu" type="text" placeholder="Konu (&ouml;rn: Osmanl&#305; Tarihi, Futbol, Uzay)" style="width:100%;padding:11px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#f8fafc;font-size:14px;">
-      <div style="display:flex;gap:8px;">
-        <button id="ai-d-kaydet" type="button" style="flex:1;padding:11px;border-radius:12px;border:1px solid #475569;background:#1e293b;color:#f8fafc;font-weight:700;font-size:13px;">Anahtar&#305; Kaydet</button>
-        <button id="ai-d-uret" type="button" style="flex:1;padding:11px;border-radius:12px;border:none;background:#10b981;color:#ffffff;font-weight:800;font-size:13px;">&Uuml;ret ve Ekle</button>
-      </div>
-      <div id="ai-d-durum" style="font-size:12px;color:#93c5fd;min-height:18px;"></div>
-    </div>
-  </details>
-</section>
 
 <script id="idby-direkt-ai-js">
 (function () {
@@ -483,70 +488,83 @@
     return '';
   }
 
+  function okGuncelle() {
+    var det = g('ai-direkt-details');
+    var ok = g('ai-d-ok');
+    if (det && ok) ok.innerHTML = det.open ? '&#9652;' : '&#9662;';
+  }
+
   function kutuyuMenuyeTasi() {
     var bolum = g('api-direkt-bolum');
-    var menu = g('ekran-menu');
-    if (bolum && menu && bolum.parentNode !== menu) {
-      menu.appendChild(bolum);
+    var yanMenu = g('yan-menu');
+    if (bolum && yanMenu && !yanMenu.contains(bolum)) {
+      yanMenu.appendChild(bolum);
     }
     try {
       var ay = JSON.parse(localStorage.getItem('idby_ayarlar_v1') || '{}');
-      if (g('ai-d-key') && ay.aiKey) g('ai-d-key').value = ay.aiKey;
-      if (g('ai-d-model') && ay.aiModel) g('ai-d-model').value = ay.aiModel;
+      if (g('ai-d-key') && ay.aiKey && !g('ai-d-key').value) {
+        g('ai-d-key').value = ay.aiKey;
+      }
+      if (g('ai-d-model') && ay.aiModel) {
+        g('ai-d-model').value = ay.aiModel;
+      }
+      if (ay.aiKey && g('ai-d-durum') && !g('ai-d-durum').textContent) {
+        g('ai-d-durum').textContent = 'Kay\u0131tl\u0131 API anahtar\u0131 haz\u0131r.';
+      }
     } catch (_) {}
+    okGuncelle();
   }
 
   function menuKapat() {
     var k = g('yan-menu-kap');
     if (k) { k.classList.remove('acik'); k.setAttribute('aria-hidden', 'true'); }
   }
+
   function menuAc() {
+    kutuyuMenuyeTasi();
     var k = g('yan-menu-kap');
     if (k) { k.classList.remove('hidden'); k.classList.add('acik'); k.setAttribute('aria-hidden', 'false'); }
   }
+
   function modalAc(id) {
     menuKapat();
     var m = g(id);
     if (m) m.classList.remove('hidden');
   }
+
   function modalKapat(id) {
     var m = g(id);
     if (m) m.classList.add('hidden');
   }
 
-  function aiDirektAc() {
-    menuKapat();
+  function aiMenudeAc() {
     modalKapat('modal-ai');
     modalKapat('modal-profil');
     modalKapat('modal-soru');
-    var menu = g('ekran-menu');
-    if (menu) menu.classList.remove('hidden');
-    ['ekran-ikili', 'ekran-oyun', 'ekran-sonuc'].forEach(function (id) {
-      var e = g(id); if (e) e.classList.add('hidden');
-    });
+    menuAc();
     var det = g('ai-direkt-details');
-    if (det) det.open = true;
-    var bolum = g('api-direkt-bolum');
-    if (bolum && bolum.scrollIntoView) bolum.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (det) { det.open = true; okGuncelle(); }
     setTimeout(function () {
+      var bolum = g('api-direkt-bolum');
+      if (bolum && bolum.scrollIntoView) bolum.scrollIntoView({ behavior: 'smooth', block: 'center' });
       var inp = g('ai-d-key');
       if (inp && inp.focus) inp.focus();
-    }, 250);
+    }, 220);
   }
 
   function aiKeyKaydet() {
     var key = g('ai-d-key') ? g('ai-d-key').value.trim() : '';
     var model = g('ai-d-model') ? g('ai-d-model').value : 'gemini-2.5-flash';
     var durum = g('ai-d-durum');
-    if (!key) { if (durum) durum.textContent = 'Lutfen once Gemini API anahtarini girin.'; return; }
+    if (!key) { if (durum) durum.textContent = '\u00d6nce Gemini API anahtar\u0131n\u0131 girin.'; return; }
     try {
       var ay = JSON.parse(localStorage.getItem('idby_ayarlar_v1') || '{}');
       ay.aiKey = key;
       ay.aiModel = model;
       localStorage.setItem('idby_ayarlar_v1', JSON.stringify(ay));
-      if (durum) durum.textContent = 'API anahtari bu cihaza kaydedildi!';
+      if (durum) durum.textContent = 'API anahtar\u0131 bu cihaza kaydedildi!';
     } catch (e) {
-      if (durum) durum.textContent = 'Kayit hatasi: ' + (e && e.message ? e.message : '');
+      if (durum) durum.textContent = 'Kay\u0131t hatas\u0131: ' + (e && e.message ? e.message : '');
     }
   }
 
@@ -558,14 +576,14 @@
     var durum = g('ai-d-durum');
     var btn = g('ai-d-uret');
 
-    if (!key) { if (durum) durum.textContent = 'Once Gemini API anahtarini girin.'; return; }
-    if (!konu) { if (durum) durum.textContent = 'Bir konu yazin (ornek: Osmanli Tarihi).'; return; }
+    if (!key) { if (durum) durum.textContent = '\u00d6nce Gemini API anahtar\u0131n\u0131 girin.'; return; }
+    if (!konu) { if (durum) durum.textContent = 'Bir konu yaz\u0131n (\u00f6rn: Osmanl\u0131 Tarihi).'; return; }
 
     aiKeyKaydet();
     if (btn) btn.disabled = true;
-    if (durum) durum.textContent = konu + ' konusunda ' + adet + ' soru uretiliyor...';
+    if (durum) durum.textContent = konu + ' konusunda ' + adet + ' soru \u00fcretiliyor...';
 
-    var prompt = 'Turkce olarak "' + konu + '" konusunda tam ' + adet + ' adet Iki Dogru Bir Yalan bilgi sorusu uret. Her soruda 2 dogru ve 1 inandirici yalan olsun. yalanIndex 0, 1 veya 2 olsun. Yalnizca gecerli JSON dizisi dondur: [{"kategori":"' + konu + '","zorluk":"orta","ifadeler":["a","b","c"],"yalanIndex":1,"aciklama":"kisa aciklama"}]';
+    var prompt = 'T\u00fcrk\u00e7e olarak "' + konu + '" konusunda tam ' + adet + ' adet "\u0130ki Do\u011fru Bir Yalan" bilgi sorusu \u00fcret. Her soruda 2 kesinlikle do\u011fru ve 1 inand\u0131r\u0131c\u0131 yalan olsun. yalanIndex 0, 1 veya 2 olsun. Yaln\u0131zca ge\u00e7erli JSON dizisi d\u00f6nd\u00fcr: [{"kategori":"' + konu + '","zorluk":"orta","ifadeler":["a","b","c"],"yalanIndex":1,"aciklama":"k\u0131sa a\u00e7\u0131klama"}]';
     var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
 
     fetch(url, {
@@ -589,7 +607,7 @@
         var fence = String.fromCharCode(96, 96, 96);
         if (metin.indexOf(fence) !== -1) metin = metin.replace(new RegExp(fence + '(?:json)?', 'gi'), '').trim();
         var dizi = JSON.parse(metin);
-        if (!Array.isArray(dizi)) throw new Error('Gecersiz JSON yaniti');
+        if (!Array.isArray(dizi)) throw new Error('Ge\u00e7ersiz JSON yan\u0131t\u0131');
 
         var mevcut = [];
         try { mevcut = JSON.parse(localStorage.getItem('idby_ai_sorular_v1') || '[]'); } catch (_) { mevcut = []; }
@@ -608,13 +626,13 @@
             eklenen += 1;
           }
         });
-        if (eklenen === 0) throw new Error('Gecerli soru olusturulamadi.');
+        if (eklenen === 0) throw new Error('Ge\u00e7erli soru olu\u015fturulamad\u0131.');
         localStorage.setItem('idby_ai_sorular_v1', JSON.stringify(mevcut));
-        if (durum) durum.textContent = eklenen + ' yeni soru havuza eklendi! Sayfa yenileniyor...';
+        if (durum) durum.textContent = eklenen + ' yeni soru havuza eklendi! Yenileniyor...';
         setTimeout(function () { location.reload(); }, 1100);
       })
       .catch(function (err) {
-        if (durum) durum.textContent = 'Hata: ' + (err && err.message ? err.message : 'Baglanti hatasi');
+        if (durum) durum.textContent = 'Hata: ' + (err && err.message ? err.message : 'Ba\u011flant\u0131 hatas\u0131');
       })
       .finally(function () {
         if (btn) btn.disabled = false;
@@ -623,7 +641,7 @@
 
   window._menuAc = menuAc;
   window._menuKapat = menuKapat;
-  window._aiAc = aiDirektAc;
+  window._aiAc = aiMenudeAc;
   window._profilAc = function () { modalAc('modal-profil'); };
   window._soruAc = function () { modalAc('modal-soru'); };
 
@@ -631,6 +649,10 @@
     if (e.target && e.target.id === 'ai-d-goster' && g('ai-d-key')) {
       g('ai-d-key').type = e.target.checked ? 'text' : 'password';
     }
+  }, true);
+
+  document.addEventListener('toggle', function (e) {
+    if (e.target && e.target.id === 'ai-direkt-details') okGuncelle();
   }, true);
 
   document.addEventListener('click', function (e) {
@@ -647,14 +669,16 @@
       return;
     }
     if (id === 'btn-ai-modal' || id === 'btn-ai-kart' || id === 'btn-menu-ai') {
-      e.preventDefault(); e.stopPropagation(); aiDirektAc();
+      e.preventDefault(); e.stopPropagation(); aiMenudeAc();
     } else if (id === 'ai-d-kaydet') {
       e.preventDefault(); e.stopPropagation(); aiKeyKaydet();
     } else if (id === 'ai-d-uret') {
       e.preventDefault(); e.stopPropagation(); aiDirektUret();
     } else if (id === 'btn-yan-menu' || id === 'aktif-filtre-btn') {
-      menuAc();
-    } else if (id === 'btn-yan-menu-kapat' || id === 'yan-menu-arka' || id === 'btn-filtre-uygula') {
+      e.preventDefault(); e.stopPropagation(); menuAc();
+    } else if (id === 'btn-yan-menu-kapat' || id === 'yan-menu-arka') {
+      e.preventDefault(); e.stopPropagation(); menuKapat();
+    } else if (id === 'btn-filtre-uygula') {
       menuKapat();
     } else if (id === 'btn-menu-profil' || id === 'btn-menu-profil-kart') {
       modalAc('modal-profil');

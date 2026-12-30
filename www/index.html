@@ -7,22 +7,32 @@
   <title>ki Doğru Bir Yalan</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=131">
 </head>
 <body>
   <canvas id="konfeti-canvas" aria-hidden="true"></canvas>
 
-  <!-- KAYAR YAN MENÜ (KATEGOR & ZORLUK) -->
+  <!-- KAYAR YAN MENÜ (PROFL, KATEGORLER, ZORLUK, KISAYOLLAR) -->
   <div id="yan-menu-kap" class="yan-menu-kap" aria-hidden="true">
     <div id="yan-menu-arka" class="yan-menu-arka"></div>
-    <aside id="yan-menu" class="yan-menu" aria-label="Kategori ve Oyun Menüsü">
+    <aside id="yan-menu" class="yan-menu" aria-label="Kategori ve Profil Menüsü">
       <div class="yan-menu-ust">
         <div>
           <div class="yan-menu-baslik">Menü &amp; Kategoriler</div>
-          <div class="yan-menu-alt">ki Doğru Bir Yalan · <span id="yan-menu-surum">v1.3.0</span></div>
+          <div class="yan-menu-alt">ki Doğru Bir Yalan · <span id="yan-menu-surum">v1.3.1</span></div>
         </div>
-        <button id="btn-yan-menu-kapat" class="ikon-btn" aria-label="Menüyü Kapat">✕</button>
+        <button id="btn-yan-menu-kapat" class="ikon-btn" type="button" aria-label="Menüyü Kapat">✕</button>
       </div>
+
+      <!-- YAN MENÜ ÇNDE PROFL KARTI -->
+      <button id="btn-menu-profil-kart" class="menu-profil-kart" type="button">
+        <span id="menu-profil-avatar" class="menu-profil-avatar">🕵️</span>
+        <span class="menu-profil-bilgi">
+          <strong id="menu-profil-ad">Oyuncu</strong>
+          <small id="menu-profil-alt">Sv. 1 · 0 / 8 Rozet</small>
+        </span>
+        <span class="mod-ok">›</span>
+      </button>
 
       <div class="yan-menu-bolum">
         <div class="panel-etiket">Kategoriler</div>
@@ -32,19 +42,20 @@
       <div class="yan-menu-bolum">
         <div class="panel-etiket">Zorluk Seviyesi</div>
         <div id="zorluk-chipler" class="chip-grup">
-          <button class="chip aktif" data-zorluk="hepsi">Hepsi</button>
-          <button class="chip" data-zorluk="kolay">Kolay</button>
-          <button class="chip" data-zorluk="orta">Orta</button>
-          <button class="chip" data-zorluk="zor">Zor</button>
+          <button class="chip aktif" type="button" data-zorluk="hepsi">Hepsi</button>
+          <button class="chip" type="button" data-zorluk="kolay">Kolay</button>
+          <button class="chip" type="button" data-zorluk="orta">Orta</button>
+          <button class="chip" type="button" data-zorluk="zor">Zor</button>
         </div>
       </div>
 
-      <button id="btn-filtre-uygula" class="ana-btn">Seçimi Uygula (0 soru)</button>
+      <button id="btn-filtre-uygula" class="ana-btn" type="button">Seçimi Uygula (0 soru)</button>
 
       <div class="yan-menu-bolum yan-menu-kisayol">
         <div class="panel-etiket">Hızlı Erişim</div>
-        <button id="btn-menu-ai" class="ikincil-btn menu-aksiyon-btn">🤖 Sonsuz AI Soru Üretici</button>
-        <button id="btn-menu-ayar" class="ikincil-btn menu-aksiyon-btn">⚙️ Soru Havuzu &amp; Güncelleme</button>
+        <button id="btn-menu-profil" class="ikincil-btn menu-aksiyon-btn" type="button">👤 Profil &amp; Rozetler</button>
+        <button id="btn-menu-ai" class="ikincil-btn menu-aksiyon-btn" type="button">🤖 Gemini API &amp; Sonsuz Mod</button>
+        <button id="btn-menu-ayar" class="ikincil-btn menu-aksiyon-btn" type="button">⚙️ Soru Havuzu &amp; Güncelleme</button>
       </div>
     </aside>
   </div>
@@ -53,13 +64,13 @@
     <section id="ekran-menu" class="ekran">
       <header class="menu-ust">
         <div class="menu-sol">
-          <button id="btn-yan-menu" class="ikon-btn ikon-menu" aria-label="Menü Aç" title="Kategori Menüsü">☰</button>
-          <div class="rozet-kucuk">lginç Bilgiler · <span id="menu-surum-rozet">v1.3.0</span></div>
+          <button id="btn-yan-menu" class="ikon-btn ikon-menu" type="button" aria-label="Menü Aç" title="Menü ve Kategoriler">☰</button>
+          <div class="rozet-kucuk">lginç Bilgiler · <span id="menu-surum-rozet">v1.3.1</span></div>
         </div>
         <div class="ikon-butonlar">
-          <button id="btn-ses" class="ikon-btn" aria-label="Ses" title="Ses Aç/Kapat">🔊</button>
-          <button id="btn-ai-modal" class="ikon-btn ikon-ai" aria-label="Yapay Zeka Soru Üretici" title="AI Sonsuz Mod">🤖</button>
-          <button id="btn-soru-modal" class="ikon-btn" aria-label="Soru Yönetimi ve Sürüm" title="Soru Ekle / Sürüm Kontrolü">⚙️</button>
+          <button id="btn-ses" class="ikon-btn" type="button" aria-label="Ses" title="Ses Aç/Kapat">🔊</button>
+          <button id="btn-ai-modal" class="ikon-btn ikon-ai" type="button" aria-label="Gemini API" title="Gemini API ve Sonsuz Mod">🤖</button>
+          <button id="btn-soru-modal" class="ikon-btn" type="button" aria-label="Ayarlar" title="Soru Ekle / Güncelleme">⚙️</button>
         </div>
       </header>
 
@@ -68,12 +79,12 @@
           <span class="guncelleme-ikon">🚀</span>
           <div class="guncelleme-metin">
             <strong>Yeni APK Sürümü Hazır!</strong>
-            <small id="banner-surum-yazi">v1.3.0 indirilebilir</small>
+            <small id="banner-surum-yazi">Yeni sürüm indirilebilir</small>
           </div>
         </div>
         <div class="guncelleme-sag">
           <a id="btn-banner-indir" class="banner-indir-btn" href="#" target="_blank" rel="noopener">ndir</a>
-          <button id="btn-banner-kapat" class="banner-kapat-btn" aria-label="Kapat">✕</button>
+          <button id="btn-banner-kapat" class="banner-kapat-btn" type="button" aria-label="Kapat">✕</button>
         </div>
       </div>
 
@@ -103,46 +114,38 @@
       </button>
 
       <div class="mod-listesi">
-        <button id="btn-klasik" class="mod-btn mod-klasik">
+        <button id="btn-klasik" class="mod-btn mod-klasik" type="button">
           <span class="mod-ikon">🎯</span>
           <span class="mod-metin"><strong>Klasik Mod</strong><small>3 can, seri çarpanı ile rekor kır</small></span>
           <span class="mod-ok">›</span>
         </button>
-        <button id="btn-zamanli" class="mod-btn mod-zamanli">
+        <button id="btn-zamanli" class="mod-btn mod-zamanli" type="button">
           <span class="mod-ikon">⚡</span>
           <span class="mod-metin"><strong>Zamana Karşı</strong><small>Dairesel 15 sn sayaç, hızlı bil bonus kap</small></span>
           <span class="mod-ok">›</span>
         </button>
-        <button id="btn-ikili" class="mod-btn mod-ikili">
+        <button id="btn-ikili" class="mod-btn mod-ikili" type="button">
           <span class="mod-ikon">🤝</span>
           <span class="mod-metin"><strong>Birlikte Oyna</strong><small>2 kişilik yarış veya kendi yalanını yaz</small></span>
           <span class="mod-ok">›</span>
         </button>
-        <button id="btn-ai-kart" class="mod-btn mod-ai">
+        <button id="btn-ai-kart" class="mod-btn mod-ai" type="button">
           <span class="mod-ikon">✨</span>
-          <span class="mod-metin"><strong>Sonsuz AI Modu (Gemini)</strong><small>stediğin konuda anlık yeni sorular üret</small></span>
+          <span class="mod-metin"><strong>Sonsuz AI Modu (Gemini)</strong><small>API anahtarını gir, istediğin konuda soru üret</small></span>
           <span class="mod-ok">›</span>
         </button>
-      </div>
-
-      <div class="panel">
-        <div class="panel-ust-satir">
-          <div class="panel-etiket" style="margin-bottom:0">Rozet Vitrini</div>
-          <span id="rozet-sayac" class="rozet-sayac">0 / 8</span>
-        </div>
-        <div id="rozet-vitrini" class="rozet-grid"></div>
       </div>
     </section>
 
     <section id="ekran-ikili" class="ekran hidden">
       <header class="oyun-ust">
-        <button class="geri-btn" id="btn-ikili-geri">← Menü</button>
+        <button class="geri-btn" id="btn-ikili-geri" type="button">← Menü</button>
         <span class="ust-baslik">Birlikte Oyna</span>
         <span></span>
       </header>
       <div class="sekme-grup">
-        <button class="sekme aktif" data-sekme="hazir">Hazır Sorularla Yarış</button>
-        <button class="sekme" data-sekme="ozel">Kendi Yalanını Yaz</button>
+        <button class="sekme aktif" type="button" data-sekme="hazir">Hazır Sorularla Yarış</button>
+        <button class="sekme" type="button" data-sekme="ozel">Kendi Yalanını Yaz</button>
       </div>
       <div id="ikili-hazir-panel" class="panel">
         <label class="alan-etiket" for="inp-o1">1. Oyuncu Adı</label>
@@ -151,11 +154,11 @@
         <input id="inp-o2" class="input" type="text" maxlength="16" value="Oyuncu 2">
         <label class="alan-etiket bosluk-ust">Tur Sayısı (Toplam Soru)</label>
         <div class="chip-grup" id="ikili-tur-chipler">
-          <button class="chip aktif" data-tur="6">6 Soru</button>
-          <button class="chip" data-tur="10">10 Soru</button>
-          <button class="chip" data-tur="14">14 Soru</button>
+          <button class="chip aktif" type="button" data-tur="6">6 Soru</button>
+          <button class="chip" type="button" data-tur="10">10 Soru</button>
+          <button class="chip" type="button" data-tur="14">14 Soru</button>
         </div>
-        <button id="btn-ikili-basla" class="ana-btn bosluk-ust-buyuk">Yarışı Başlat</button>
+        <button id="btn-ikili-basla" class="ana-btn bosluk-ust-buyuk" type="button">Yarışı Başlat</button>
       </div>
       <div id="ikili-ozel-panel" class="panel hidden">
         <p class="yardim-yazi">Telefon sende! ki gerçek bilgi ve bir inandırıcı yalan yaz, sonra cihazı arkadaşına ver.</p>
@@ -167,19 +170,19 @@
         <textarea id="pass-yalan" class="input textarea" rows="2" placeholder="Örn: Deve kuşları kafasını kuma gömer."></textarea>
         <label class="alan-etiket bosluk-ust" for="pass-aciklama">Kısa Açıklama (steğe bağlı)</label>
         <input id="pass-aciklama" class="input" type="text" placeholder="Örn: Deve kuşları sadece yere eğilir.">
-        <button id="btn-pass-gizle" class="ana-btn bosluk-ust-buyuk">Gizle ve Arkadaşına Ver</button>
+        <button id="btn-pass-gizle" class="ana-btn bosluk-ust-buyuk" type="button">Gizle ve Arkadaşına Ver</button>
       </div>
       <div id="ikili-bekle-panel" class="panel bekle-kutu hidden">
         <div class="bekle-ikon">🙈</div>
         <h2>Soru Hazır!</h2>
         <p>Şimdi telefonu tahmin edecek arkadaşına ver. Hazır olduğunda aşağıdaki butona dokunsun.</p>
-        <button id="btn-pass-goster" class="ana-btn bosluk-ust-buyuk">Hazırım, Soruyu Göster</button>
+        <button id="btn-pass-goster" class="ana-btn bosluk-ust-buyuk" type="button">Hazırım, Soruyu Göster</button>
       </div>
     </section>
 
     <section id="ekran-oyun" class="ekran hidden">
       <header class="oyun-ust">
-        <button class="geri-btn" id="btn-oyun-cik">← Çık</button>
+        <button class="geri-btn" id="btn-oyun-cik" type="button">← Çık</button>
         <div class="oyun-bilgi-orta">
           <span id="oyun-sayac" class="sayac-metin">1 / 10</span>
           <span id="oyun-sira" class="sira-rozet hidden"></span>
@@ -228,8 +231,8 @@
         </div>
         <p id="aciklama-metin" class="aciklama-metin"></p>
         <div class="aciklama-aksiyon">
-          <button id="btn-paylas" class="ikincil-btn">Paylaş</button>
-          <button id="btn-sonraki" class="ana-btn">Sonraki →</button>
+          <button id="btn-paylas" class="ikincil-btn" type="button">Paylaş</button>
+          <button id="btn-sonraki" class="ana-btn" type="button">Sonraki →</button>
         </div>
       </div>
     </section>
@@ -247,19 +250,67 @@
         </div>
         <div id="sonuc-ikili-panel" class="ikili-sonuc hidden"></div>
         <div class="sonuc-butonlar">
-          <button id="btn-tekrar" class="ana-btn">Tekrar Oyna</button>
-          <button id="btn-menu-don" class="ikincil-btn">Ana Menü</button>
+          <button id="btn-tekrar" class="ana-btn" type="button">Tekrar Oyna</button>
+          <button id="btn-menu-don" class="ikincil-btn" type="button">Ana Menü</button>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- AYARLAR / SORU HAVUZU / GITHUB SENKRON VE SURUM MODALI -->
+  <!-- PROFL & ROZETLER MODALI -->
+  <div id="modal-profil" class="modal-arka hidden">
+    <div class="modal-kutu">
+      <div class="modal-ust">
+        <h3>👤 Profil &amp; Rozetler</h3>
+        <button id="btn-profil-kapat" class="ikon-btn" type="button">✕</button>
+      </div>
+
+      <div class="profil-ozet">
+        <div id="profil-avatar-buyuk" class="profil-avatar-buyuk">🕵️</div>
+        <div class="profil-seviye-kutu">
+          <div class="profil-ust-satir">
+            <strong id="profil-seviye-yazi">Seviye 1</strong>
+            <span id="profil-xp-yazi" class="rozet-sayac">0 / 150 XP</span>
+          </div>
+          <div class="xp-iz"><div id="profil-xp-bar" class="xp-dolgu"></div></div>
+        </div>
+      </div>
+
+      <div class="modal-bolum">
+        <div class="panel-etiket">Profilini Düzenle</div>
+        <div id="profil-avatar-secici" class="avatar-secici"></div>
+        <div class="profil-ad-satir bosluk-ust-kucuk">
+          <input id="profil-ad-inp" class="input" type="text" maxlength="18" placeholder="Oyuncu adın">
+          <button id="btn-profil-kaydet" class="ana-btn profil-kaydet-btn" type="button">Kaydet</button>
+        </div>
+      </div>
+
+      <div class="modal-bolum">
+        <div class="panel-etiket">statistiklerin</div>
+        <div class="profil-ist-grid">
+          <div class="ist-kart"><span class="ist-deger" id="pstat-rekor">0</span><span class="ist-etiket">Rekor</span></div>
+          <div class="ist-kart"><span class="ist-deger" id="pstat-dogru">0</span><span class="ist-etiket">Toplam Doğru</span></div>
+          <div class="ist-kart"><span class="ist-deger" id="pstat-seri">0</span><span class="ist-etiket">En yi Seri</span></div>
+          <div class="ist-kart"><span class="ist-deger" id="pstat-hizli">0</span><span class="ist-etiket">Hızlı Doğru</span></div>
+        </div>
+      </div>
+
+      <div class="modal-bolum">
+        <div class="panel-ust-satir" style="margin-bottom:10px">
+          <div class="panel-etiket" style="margin-bottom:0">🏅 Rozet Vitrini</div>
+          <span id="rozet-sayac" class="rozet-sayac">0 / 8</span>
+        </div>
+        <div id="rozet-vitrini" class="rozet-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AYARLAR / SORU HAVUZU / GITHUB SENKRON VE SÜRÜM MODALI -->
   <div id="modal-soru" class="modal-arka hidden">
     <div class="modal-kutu">
       <div class="modal-ust">
-        <h3>Soru Havuzu &amp; Güncelleme</h3>
-        <button id="btn-modal-kapat" class="ikon-btn">✕</button>
+        <h3>⚙️ Soru Havuzu &amp; Güncelleme</h3>
+        <button id="btn-modal-kapat" class="ikon-btn" type="button">✕</button>
       </div>
       <p class="yardim-yazi">
         Toplam: <strong id="modal-toplam">0</strong> soru
@@ -279,8 +330,8 @@
           <span>Açılışta yeni APK sürümünü kontrol et (GitHub Releases)</span>
         </label>
         <div class="iki-sutun bosluk-ust-kucuk">
-          <button id="btn-gh-kaydet" class="ikincil-btn">Ayarı Kaydet</button>
-          <button id="btn-gh-senkron" class="ana-btn">Soruları Güncelle</button>
+          <button id="btn-gh-kaydet" class="ikincil-btn" type="button">Ayarı Kaydet</button>
+          <button id="btn-gh-senkron" class="ana-btn" type="button">Soruları Güncelle</button>
         </div>
         <p id="gh-durum" class="durum-notu"></p>
       </div>
@@ -288,10 +339,10 @@
       <div class="modal-bolum">
         <div class="panel-ust-satir" style="margin-bottom:6px">
           <div class="panel-etiket" style="margin-bottom:0">🚀 Uygulama Sürümü (Releases)</div>
-          <span id="modal-surum-etiket" class="rozet-sayac">v1.3.0</span>
+          <span id="modal-surum-etiket" class="rozet-sayac">v1.3.1</span>
         </div>
         <div class="iki-sutun">
-          <button id="btn-surum-kontrol" class="ikincil-btn">Sürümü Kontrol Et</button>
+          <button id="btn-surum-kontrol" class="ikincil-btn" type="button">Sürümü Kontrol Et</button>
           <a id="btn-apk-indir" class="ana-btn link-btn hidden" href="#" target="_blank" rel="noopener">Yeni APK ndir</a>
         </div>
         <p id="surum-durum" class="durum-notu"></p>
@@ -318,15 +369,15 @@
         <input id="yeni-yalan" class="input bosluk-ust-kucuk" type="text" placeholder="Yalan bilgi">
         <input id="yeni-aciklama" class="input bosluk-ust-kucuk" type="text" placeholder="Kısa açıklama">
         <input id="yeni-gorsel" class="input bosluk-ust-kucuk" type="url" placeholder="Görsel URL (isteğe bağlı)">
-        <button id="btn-yeni-kaydet" class="ana-btn bosluk-ust-kucuk">Soruyu Ekle</button>
+        <button id="btn-yeni-kaydet" class="ana-btn bosluk-ust-kucuk" type="button">Soruyu Ekle</button>
       </div>
 
       <div class="modal-bolum">
         <div class="panel-etiket">📂 JSON Dosyası çe Aktar</div>
         <input id="inp-json-dosya" type="file" accept=".json,application/json" class="hidden">
         <div class="iki-sutun">
-          <button id="btn-json-yukle" class="ikincil-btn">JSON Yükle</button>
-          <button id="btn-ozel-temizle" class="tehlike-btn">Özel/AI Temizle</button>
+          <button id="btn-json-yukle" class="ikincil-btn" type="button">JSON Yükle</button>
+          <button id="btn-ozel-temizle" class="tehlike-btn" type="button">Özel/AI Temizle</button>
         </div>
       </div>
     </div>
@@ -336,12 +387,15 @@
   <div id="modal-ai" class="modal-arka hidden">
     <div class="modal-kutu">
       <div class="modal-ust">
-        <h3>🤖 Sonsuz AI Soru Üretici</h3>
-        <button id="btn-ai-kapat" class="ikon-btn">✕</button>
+        <h3>🤖 Gemini API &amp; Sonsuz Mod</h3>
+        <button id="btn-ai-kapat" class="ikon-btn" type="button">✕</button>
       </div>
       <p class="yardim-yazi">Kendi Gemini API anahtarını cihazında saklayarak istediğin konuda anlık yeni "2 Doğru 1 Yalan" soruları üret. Üretilen sorular internetsiz de kalıcı olur.</p>
       <label class="alan-etiket" for="ai-key">Gemini API Anahtarı (yalnızca bu cihazda saklanır)</label>
-      <input id="ai-key" class="input" type="password" placeholder="AIza...">
+      <div class="key-satir">
+        <input id="ai-key" class="input" type="password" placeholder="AIza..." autocomplete="off">
+        <button id="btn-ai-key-goster" class="ikon-btn" type="button" title="Göster / Gizle">👁️</button>
+      </div>
       <div class="iki-sutun bosluk-ust-kucuk">
         <div>
           <label class="alan-etiket" for="ai-model">Model</label>
@@ -367,14 +421,14 @@
         <option value="zor">Zor</option>
       </select>
       <div class="iki-sutun bosluk-ust-buyuk">
-        <button id="btn-ai-key-kaydet" class="ikincil-btn">Anahtarı Kaydet</button>
-        <button id="btn-ai-uret" class="ana-btn">Üret ve Oyna ✨</button>
+        <button id="btn-ai-key-kaydet" class="ikincil-btn" type="button">Anahtarı Kaydet</button>
+        <button id="btn-ai-uret" class="ana-btn" type="button">Üret ve Oyna ✨</button>
       </div>
       <p id="ai-durum" class="durum-notu"></p>
     </div>
   </div>
 
   <div id="toast" class="toast hidden"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=131"></script>
 </body>
 </html>

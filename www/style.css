@@ -21,7 +21,7 @@ body.tema-cografya { --tema-renk: #164e63; }
 body.tema-kultur { --tema-renk: #500724; }
 body.tema-ozel { --tema-renk: #3b0764; }
 
-#konfeti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
+#konfeti-canvas { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
 .app {
   max-width: 520px; min-height: 100vh; min-height: 100dvh; margin: 0 auto;
   padding: calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
@@ -41,9 +41,9 @@ body.tema-ozel { --tema-renk: #3b0764; }
 .ikon-btn:active { transform: scale(0.94); }
 
 /* Yan Menu */
-.yan-menu-kap { position: fixed; inset: 0; z-index: 75; pointer-events: none; visibility: hidden; transition: visibility 0.25s ease; }
+.yan-menu-kap { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 75; pointer-events: none; visibility: hidden; transition: visibility 0.25s ease; }
 .yan-menu-kap.acik { pointer-events: auto; visibility: visible; }
-.yan-menu-arka { position: absolute; inset: 0; background: rgba(2,6,23,0.74); backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.25s ease; }
+.yan-menu-arka { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(2,6,23,0.74); backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.25s ease; }
 .yan-menu-kap.acik .yan-menu-arka { opacity: 1; }
 .yan-menu {
   position: absolute; top: 0; left: 0; bottom: 0; width: min(85vw, 330px);
@@ -214,7 +214,7 @@ body.tema-ozel { --tema-renk: #3b0764; }
 .halka-yazi { position: absolute; font-size: 0.86rem; font-weight: 900; color: #f8fafc; }
 
 .soru-banner { position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); min-height: 92px; display: flex; align-items: flex-end; justify-content: space-between; padding: 12px 14px; }
-.soru-svg-alani { position: absolute; inset: 0; pointer-events: none; opacity: 0.92; }
+.soru-svg-alani { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; opacity: 0.92; }
 .soru-svg-alani svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .soru-banner-metin { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .banner-kat { background: rgba(15,23,42,0.78); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.16); color: #f8fafc; font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
@@ -267,9 +267,15 @@ body.tema-ozel { --tema-renk: #3b0764; }
 .sonuc-butonlar { display: flex; flex-direction: column; gap: 10px; }
 
 /* Modallar yan menunun ustunde (z-index: 85) */
-.modal-arka { position: fixed; inset: 0; background: rgba(2,6,23,0.8); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 85; }
+.modal-arka { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(2,6,23,0.8); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 85; }
 .modal-kutu { width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px; }
 .modal-ust { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .modal-bolum { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
 .iki-sutun { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: #0f172a; border: 1px solid rgba(148,163,184,0.35); color: #f8fafc; padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.45); z-index: 95; max-width: 92vw; text-align: center; }
+/* idby-compat-132 */
+.yan-menu-kap { z-index: 9000 !important; }
+.yan-menu-kap.acik { display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+.yan-menu-kap.acik .yan-menu { transform: translateX(0) !important; }
+.modal-arka { z-index: 9500 !important; }
+.toast { z-index: 9900 !important; }

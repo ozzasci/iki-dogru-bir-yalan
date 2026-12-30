@@ -7,25 +7,25 @@
   <title>ki Doğru Bir Yalan</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="style.css?v=131">
+  <link rel="stylesheet" href="style.css?v=132">
 </head>
 <body>
   <canvas id="konfeti-canvas" aria-hidden="true"></canvas>
 
   <!-- KAYAR YAN MENÜ (PROFL, KATEGORLER, ZORLUK, KISAYOLLAR) -->
   <div id="yan-menu-kap" class="yan-menu-kap" aria-hidden="true">
-    <div id="yan-menu-arka" class="yan-menu-arka"></div>
+    <div id="yan-menu-arka" onclick="window._menuKapat&&window._menuKapat()" class="yan-menu-arka"></div>
     <aside id="yan-menu" class="yan-menu" aria-label="Kategori ve Profil Menüsü">
       <div class="yan-menu-ust">
         <div>
           <div class="yan-menu-baslik">Menü &amp; Kategoriler</div>
-          <div class="yan-menu-alt">ki Doğru Bir Yalan · <span id="yan-menu-surum">v1.3.1</span></div>
+          <div class="yan-menu-alt">ki Doğru Bir Yalan · <span id="yan-menu-surum">v1.3.2</span></div>
         </div>
-        <button id="btn-yan-menu-kapat" class="ikon-btn" type="button" aria-label="Menüyü Kapat">✕</button>
+        <button id="btn-yan-menu-kapat" onclick="window._menuKapat&&window._menuKapat()" class="ikon-btn" type="button" aria-label="Menüyü Kapat">✕</button>
       </div>
 
       <!-- YAN MENÜ ÇNDE PROFL KARTI -->
-      <button id="btn-menu-profil-kart" class="menu-profil-kart" type="button">
+      <button id="btn-menu-profil-kart" onclick="window._profilAc&&window._profilAc()" class="menu-profil-kart" type="button">
         <span id="menu-profil-avatar" class="menu-profil-avatar">🕵️</span>
         <span class="menu-profil-bilgi">
           <strong id="menu-profil-ad">Oyuncu</strong>
@@ -53,9 +53,9 @@
 
       <div class="yan-menu-bolum yan-menu-kisayol">
         <div class="panel-etiket">Hızlı Erişim</div>
-        <button id="btn-menu-profil" class="ikincil-btn menu-aksiyon-btn" type="button">👤 Profil &amp; Rozetler</button>
-        <button id="btn-menu-ai" class="ikincil-btn menu-aksiyon-btn" type="button">🤖 Gemini API &amp; Sonsuz Mod</button>
-        <button id="btn-menu-ayar" class="ikincil-btn menu-aksiyon-btn" type="button">⚙️ Soru Havuzu &amp; Güncelleme</button>
+        <button id="btn-menu-profil" onclick="window._profilAc&&window._profilAc()" class="ikincil-btn menu-aksiyon-btn" type="button">👤 Profil &amp; Rozetler</button>
+        <button id="btn-menu-ai" onclick="window._aiAc&&window._aiAc()" class="ikincil-btn menu-aksiyon-btn" type="button">🤖 Gemini API &amp; Sonsuz Mod</button>
+        <button id="btn-menu-ayar" onclick="window._soruAc&&window._soruAc()" class="ikincil-btn menu-aksiyon-btn" type="button">⚙️ Soru Havuzu &amp; Güncelleme</button>
       </div>
     </aside>
   </div>
@@ -64,13 +64,13 @@
     <section id="ekran-menu" class="ekran">
       <header class="menu-ust">
         <div class="menu-sol">
-          <button id="btn-yan-menu" class="ikon-btn ikon-menu" type="button" aria-label="Menü Aç" title="Menü ve Kategoriler">☰</button>
-          <div class="rozet-kucuk">lginç Bilgiler · <span id="menu-surum-rozet">v1.3.1</span></div>
+          <button id="btn-yan-menu" onclick="window._menuAc&&window._menuAc()" class="ikon-btn ikon-menu" type="button" aria-label="Menü Aç" title="Menü ve Kategoriler">☰</button>
+          <div class="rozet-kucuk">lginç Bilgiler · <span id="menu-surum-rozet">v1.3.2</span></div>
         </div>
         <div class="ikon-butonlar">
           <button id="btn-ses" class="ikon-btn" type="button" aria-label="Ses" title="Ses Aç/Kapat">🔊</button>
-          <button id="btn-ai-modal" class="ikon-btn ikon-ai" type="button" aria-label="Gemini API" title="Gemini API ve Sonsuz Mod">🤖</button>
-          <button id="btn-soru-modal" class="ikon-btn" type="button" aria-label="Ayarlar" title="Soru Ekle / Güncelleme">⚙️</button>
+          <button id="btn-ai-modal" onclick="window._aiAc&&window._aiAc()" class="ikon-btn ikon-ai" type="button" aria-label="Gemini API" title="Gemini API ve Sonsuz Mod">🤖</button>
+          <button id="btn-soru-modal" onclick="window._soruAc&&window._soruAc()" class="ikon-btn" type="button" aria-label="Ayarlar" title="Soru Ekle / Güncelleme">⚙️</button>
         </div>
       </header>
 
@@ -99,7 +99,7 @@
         <div class="ist-kart"><span class="ist-deger" id="stat-soru">0</span><span class="ist-etiket">Soru Havuzu</span></div>
       </div>
 
-      <button id="aktif-filtre-btn" class="aktif-filtre-btn" type="button">
+      <button id="aktif-filtre-btn" onclick="window._menuAc&&window._menuAc()" class="aktif-filtre-btn" type="button">
         <span class="filtre-sol">
           <span class="filtre-ikon">📂</span>
           <span class="filtre-yazi">
@@ -129,7 +129,7 @@
           <span class="mod-metin"><strong>Birlikte Oyna</strong><small>2 kişilik yarış veya kendi yalanını yaz</small></span>
           <span class="mod-ok">›</span>
         </button>
-        <button id="btn-ai-kart" class="mod-btn mod-ai" type="button">
+        <button id="btn-ai-kart" onclick="window._aiAc&&window._aiAc()" class="mod-btn mod-ai" type="button">
           <span class="mod-ikon">✨</span>
           <span class="mod-metin"><strong>Sonsuz AI Modu (Gemini)</strong><small>API anahtarını gir, istediğin konuda soru üret</small></span>
           <span class="mod-ok">›</span>
@@ -339,7 +339,7 @@
       <div class="modal-bolum">
         <div class="panel-ust-satir" style="margin-bottom:6px">
           <div class="panel-etiket" style="margin-bottom:0">🚀 Uygulama Sürümü (Releases)</div>
-          <span id="modal-surum-etiket" class="rozet-sayac">v1.3.1</span>
+          <span id="modal-surum-etiket" class="rozet-sayac">v1.3.2</span>
         </div>
         <div class="iki-sutun">
           <button id="btn-surum-kontrol" class="ikincil-btn" type="button">Sürümü Kontrol Et</button>
@@ -429,6 +429,6 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-  <script src="app.js?v=131"></script>
+  <script src="app.js?v=132"></script>
 </body>
 </html>

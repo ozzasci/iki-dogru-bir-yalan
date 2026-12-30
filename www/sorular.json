@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "kategori": "Bilim & Uzay",
+    "zorluk": "kolay",
+    "ifadeler": [
+      "Venüs'te kendi ekseni etrafında geçen bir gün, Güneş etrafında geçen bir yıldan daha uzundur.",
+      "nsan vücudundaki en küçük kemik, orta kulakta bulunan üzengi kemiğidir.",
+      "Altın, bilinen tüm metaller arasında elektriği en iyi ileten metaldir."
+    ],
+    "yalanIndex": 2,
+    "aciklama": "Elektriği en iyi ileten metal gümüştür; onu bakır izler, altın ise üçüncü sıradadır."
+  },
+  {
+    "id": 2,
+    "kategori": "Bilim & Uzay",
+    "zorluk": "kolay",
+    "ifadeler": [
+      "Satürn, Güneş Sistemi'nde halkaları bulunan tek gezegendir.",
+      "Ses, titreşecek madde bulunmadığı için uzay boşluğunda yayılamaz.",
+      "Işık, Güneş'ten Dünya'ya yaklaşık 8 dakika 20 saniyede ulaşır."
+    ],
+    "yalanIndex": 0,
+    "aciklama": "Jüpiter, Uranüs ve Neptün'ün de halkaları vardır; yalnızca Satürn'ünkiler en belirgin olanlardır."
+  },
+  {
+    "id": 3,
+    "kategori": "Bilim & Uzay",
+    "zorluk": "orta",
+    "ifadeler": [
+      "Sıvı su, donduğunda hacmi genişleyen nadir maddelerden biridir; bu yüzden buz suyun üstünde yüzer.",
+      "Elmas, Dünya üzerindeki tüm maddeler arasında ısıyı en kötü ileten maddedir.",
+      "Muzlar çok düşük miktarda doğal potasyum-40 izotopu içerir."
+    ],
+    "yalanIndex": 1,
+    "aciklama": "Elmas aslında bilinen en iyi ısı iletkenlerinden biridir; oda sıcaklığında bakırdan bile çok daha hızlı ısı iletir."
+  },
+  {
+    "id": 4,
+    "kategori": "Bilim & Uzay",
+    "zorluk": "orta",
+    "ifadeler": [
+      "Uluslararası Uzay stasyonu (ISS), Dünya etrafında yaklaşık her 90 dakikada bir tam tur atar.",
+      "Ay'da rüzgâr ve yağmur olmadığı için astronotların ayak izleri milyonlarca yıl kalabilir.",
+      "Merkür, Güneş'e en yakın gezegen olduğu için Güneş Sistemi'nin en sıcak gezegenidir."
+    ],
+    "yalanIndex": 2,
+    "aciklama": "Güneş Sistemi'nin en sıcak gezegeni Venüs'tür; yoğun atmosferinin yarattığı sera etkisi yüzeyini Merkür'den çok daha sıcak yapar."
+  },
+  {
+    "id": 5,
+    "kategori": "Bilim & Uzay",
+    "zorluk": "zor",
+    "ifadeler": [
+      "Cam aslında çok yavaş akan bir sıvıdır; eski katedral camlarının alt kısmının kalın olması bu yüzdendir.",
+      "Nötron yıldızları o kadar yoğundur ki bir çay kaşığı dolusu maddeleri Dünya'da yüz milyonlarca ton gelir.",
+      "Eyfel Kulesi'nin yüksekliği, yazın metalin genleşmesi nedeniyle kışa göre yaklaşık 15 santimetre artabilir."
+    ],
+    "yalanIndex": 0,
+    "aciklama": "Cam oda sıcaklığında amorf bir katıdır, akmaz. Eski camların altının kalın olması üretim ve montaj yönteminden kaynaklanır."
+  },
+  {
+    "id": 6,
+    "kategori": "Bilim & Uzay",
+    "zorluk": "zor",
+    "ifadeler": [
+      "Kuru havadaki gazların yaklaşık yüzde 78'i azottur; oksijen oranı yaklaşık yüzde 21'dir.",
+      "Yıldırım, aynı noktaya fizik kuralları gereği ikinci kez kesinlikle düşemez.",
+      "Oksijen sıvı hale getirildiğinde soluk mavi bir renk alır."
+    ],
+    "yalanIndex": 1,
+    "aciklama": "Yıldırım yüksek ve iletken noktalara defalarca düşebilir; gökdelenler ve kuleler yılda onlarca kez yıldırım alır."
+  },
+  {
+    "id": 7,
+    "kategori": "Tarih",
+    "zorluk": "kolay",
+    "ifadeler": [
+      "Antik Mısır'daki Büyük Giza Piramidi, yaklaşık 3.800 yıl boyunca dünyanın en yüksek insan yapımı yapısı olmuştur.",
+      "Oxford Üniversitesi'nde eğitim, Azteklerin başkenti Tenochtitlan'ın kuruluşundan daha önce başlamıştır.",
+      "Napolyon Bonapart, dönemindeki Fransız erkeklerine göre aşırı kısa olup yaklaşık 1,45 metre boyundaydı."
+    ],
+    "yalanIndex": 2,
+    "aciklama": "Napolyon yaklaşık 1,68–1,69 metre boyundaydı; kısa sanılmasının sebebi Fransız ve ngiliz inç farkı ile ngiliz karikatürleridir."
+  },
+  {
+    "id": 8,
+    "kategori": "Tarih",
+    "zorluk": "kolay",
+    "ifadeler": [
+      "Viking savaşçıları düşmanı korkutmak için savaşlarda gerçekten boynuzlu miğferler takarlardı.",
+      "Tarihteki en kısa savaş kabul edilen ngiliz-Zanzibar Savaşı 1896'da bir saatten kısa sürede bitmiştir.",
+      "Antik Romalılar temizlik ve leke çıkarma işlerinde amonyak içeriği nedeniyle idrardan yararlanırdı."
+    ],
+    "yalanIndex": 0,
+    "aciklama": "Arkeolojik bulgular Vikinglerin boynuzlu miğfer takmadığını gösterir; bu görüntü 19. yüzyıl opera kostümleriyle popülerleşmiştir."
+  },
+  {
+    "id": 9,
+    "kategori": "Tarih",
+    "zorluk": "orta",
+    "ifadeler": [
+      "Kleopatra, zaman bakımından Büyük Piramit'in inşasından çok ilk Ay yolculuğuna daha yakındır.",
+      "Çin Seddi, Ay'dan ve Dünya yörüngesinden çıplak gözle rahatlıkla seçilebilir.",
+      "1932 yılında Avustralya'da tarlalara zarar veren emu kuşlarıyla mücadele için askerler görevlendirilmiştir."
+    ],
+    "yalanIndex": 1,
+    "aciklama": "Çin Seddi'ni Ay'dan görmek imkânsızdır; dar olduğu ve çevresiyle benzer renkte göründüğü için Dünya yörüngesinden bile zor seçilir."
+  },
+  {
+    "id": 10,
+    "kategori": "Tarih",
+    "zorluk": "orta",
+    "ifadeler": [
+      "Antik Roma'daki gladyatör dövüşlerinin büyük çoğunluğu ölümle sonuçlanmazdı.",
+      "Osmanlı'da Posta Nezareti, 1840 yılında Sultan Abdülmecid döneminde kurulmuştur.",
+      "Isaac Newton, uyurken kafasına elma düşüp bayıldığı için yer çekimi yasasını bulmuştur."
+    ],
+    "yalanIndex": 2,
+    "aciklama": "Tarihsel anlatımlarda Newton'un bir elmanın düşüşünü gözlemlediği belirtilir; elmanın başına düşüp bayıldığı bir efsanedir."
+  },
+  {
+    "id": 11,
+    "kategori": "Tarih",
+    "zorluk": "zor",
+    "ifadeler": [
+      "Albert Einstein lisede matematik dersinden sürekli kaldığı için okulu güçlükle bitirmiştir.",
+      "stanbul'daki Yerebatan Sarnıcı, Bizans mparatoru I. Justinianus tarafından 6. yüzyılda yaptırılmıştır.",
+      "En eski mekanik hesap aygıtlarından Antikythera düzeneği, bir Antik Yunan gemi batığında bulunmuştur."
+    ],
+    "yalanIndex": 0,
+    "aciklama": "Einstein matematikte çok başarılıydı; yanlış anlamanın nedeni sviçre'deki okul not ölçeğinde 6'nın en yüksek not olmasıdır."
+  },
+  {
+    "id": 12,
+    "kategori": "Tarih",
+    "zorluk": "zor",
+    "ifadeler": [
+      "Antik Mısır'ın son firavun hanedanı olan Ptolemaioslar Makedon/Yunan kökenliydi.",
+      "Kâğıt üretim tekniğini Avrupa'ya ilk kez 1492'de Amerika'dan dönen Kristof Kolomb taşımıştır.",
+      "1816 yılı, Tambora Yanardağı patlamasının etkileri yüzünden 'Yazsız Yıl' olarak anılmıştır."
+    ],
+    "yalanIndex": 1,
+    "aciklama": "Kâğıt Çin'de icat edilmiş ve Orta Çağ'da slam dünyası aracılığıyla Kolomb'dan yüzlerce yıl önce Avrupa'ya ulaşmıştır."
+  },
+  {
+    "id": 13,
+    "kategori": "Doğa & Hayvanlar",
+    "zorluk": "kolay",
+    "ifadeler": [
+      "Ahtapotların üç tane kalbi ve bakır temelli olduğu için mavi görünen kanları vardır.",
+      "Bal, hava almayan uygun bir kapta bozulmadan yüzyıllarca dayanabilir.",
+      "Deve kuşları tehlike anında saklanmak için kafalarını gerçekten kumun altına gömerler."
+    ],
+    "yalanIndex": 2,
+    "aciklama": "Deve kuşları kafalarını kuma gömmez; yere çömelip boyunlarını uzatmaları veya yuvalarına eğilmeleri uzaktan öyle sanılır."
+  },
+  {
+    "id": 14,
+    "kategori": "Doğa & Hayvanlar",
+    "zorluk": "kolay",
+    "ifadeler": [
+      "Japon balıklarının yalnızca üç saniyelik hafızası vardır; aynı yeri anında unuturlar.",
+      "Kutup ayılarının tüyleri beyaz değil yarı saydamdır; altındaki derileri ise siyahtır.",
+      "Köpeklerin burun izleri tıpkı insanların parmak izleri gibi her bireyde benzersizdir."
+    ],
+    "yalanIndex": 0,
+    "aciklama": "Araştırmalar Japon balıklarının hafızasının aylarca sürdüğünü ve görsel ya da sesli görevleri hatırlayabildiğini göstermiştir."
+  },
+  {
+    "id": 15,
+    "kategori": "Doğa & Hayvanlar",
+    "zorluk": "orta",
+    "ifadeler": [
+      "Botanik açıdan muz bir bakka (berry) sınıfındayken çilek bu sınıfa girmez.",
+      "Bukalemunlar renklerini esas olarak çevreye birebir kamufle olmak için değiştirirler.",
+      "Arılar çiçeklerin yerini ve uzaklığını birbirine sekiz çizerek dans edip anlatırlar."
+    ],
+    "yalanIndex": 1,
+    "aciklama": "Bukalemunların renk değişimi çoğunlukla vücut sıcaklığını düzenleme, ruh hali ve iletişim içindir; kamuflaj ikincil bir etkidir."
+  },
+  {
+    "id": 16,
+    "kategori": "Doğa & Hayvanlar",
+    "zorluk": "orta",
+    "ifadeler": [
+      "Köpekbalıklarının iskeletinde gerçek kemik bulunmaz; iskeletleri kıkırdaktan oluşur.",
+      "Flamingolar doğduklarında gri veya beyaz tüylüdür; pembe rengi yedikleri besinlerden alırlar.",
+      "Yarasaların tamamı tamamen kördür ve yönlerini yalnızca ses yankılarıyla bulurlar."
+    ],
+    "yalanIndex": 2,
+    "aciklama": "Hiçbir yarasa türü tamamen kör değildir; özellikle meyve yarasaları karanlıkta bile oldukça iyi görür."
+  },
+  {
+    "id": 17,
+    "kategori": "Doğa & Hayvanlar",
+    "zorluk": "zor",
+    "ifadeler": [
+      "Kurbağaların tamamı su içerken insanlar gibi ağızlarıyla yudumlayarak içerler.",
+      "Deniz atlarında döllenmiş yumurtaları taşıyan ve yavruları dünyaya getiren erkek bireydir.",
+      "Bazı mantar türleri karanlıkta biyolüminesans özelliğiyle yeşilimsi ışık yayabilir."
+    ],
+    "yalanIndex": 0,
+    "aciklama": "Kurbağaların çoğu ağızlarından su içmez; ihtiyaç duydukları suyu özellikle karın ve uyluk bölgelerindeki derilerinden emerler."
+  },
+  {
+    "id": 18,
+    "kategori": "Doğa & Hayvanlar",
+    "zorluk": "zor",
+    "ifadeler": [
+      "Zürafaların boynunda da insanlar gibi yalnızca yedi adet boyun omuru vardır.",
+      "Mavi balinanın boğaz genişliği koca bir otomobili tek seferde yutabilecek kadardır.",
+      "Tardigradlar (su ayıları) aşırı sıcaklık ve uzay boşluğu gibi ekstrem koşullara dayanabilir."
+    ],
+    "yalanIndex": 1,
+    "aciklama": "Dev boyutlarına rağmen mavi balinanın boğazı yaklaşık bir greyfurt genişliğindedir ve küçük krillerle beslenir."
+  },
+  {
+    "id": 19,
+    "kategori": "Coğrafya",
+    "zorluk": "kolay",
+    "ifadeler": [
+      "stanbul, Avrupa ve Asya olmak üzere iki kıtaya yayılmış nadir şehirlerdendir.",
+      "Dünya'daki bilinen en derin okyanus noktası Pasifik'teki Mariana Çukuru'ndadır.",
+      "Dünya üzerindeki en büyük çöl, sıcak kumullarıyla ünlü Sahra Çölü'dür."
+    ],
+    "yalanIndex": 2,
+    "aciklama": "Çöl tanımı sıcaklığa değil yağış azlığına dayanır; bu nedenle dünyanın en büyük çölü Antarktika Çölü'dür."
+  },
+  {
+    "id": 20,
+    "kategori": "Coğrafya",
+    "zorluk": "kolay",
+    "ifadeler": [
+      "Avustralya'nın başkenti, ülkenin en kalabalık şehri olan Sidney'dir.",
+      "Rusya toprakları en batıdan en doğuya 11 farklı saat dilimini kapsar.",
+      "Afrika, dört yarım kürenin tamamında (Kuzey, Güney, Doğu, Batı) toprağı bulunan tek kıtadır."
+    ],
+    "yalanIndex": 0,
+    "aciklama": "Avustralya'nın başkenti Sidney değil, özel olarak planlanıp kurulan Canberra şehridir."
+  },
+  {
+    "id": 21,
+    "kategori": "Coğrafya",
+    "zorluk": "orta",
+    "ifadeler": [
+      "Kanada, dünyadaki en uzun kıyı şeridine sahip ülkedir.",
+      "Everest Dağı, deniz altındaki tabanı da dahil edilirse toplam yükseklikte tüm dağları geçer.",
+      "Türkiye'nin en yüksek dağı olan Ağrı Dağı 5.137 metre yüksekliğindedir."
+    ],
+    "yalanIndex": 1,
+    "aciklama": "Deniz seviyesinden en yüksek zirve Everest'tir; ancak tabanından zirvesine ölçüldüğünde Mauna Kea 10 km'yi aşarak Everest'i geçer."
+  },
+  {
+    "id": 22,
+    "kategori": "Coğrafya",
+    "zorluk": "orta",
+    "ifadeler": [
+      "Şili, kuzeyden güneye 4.200 kilometreyi aşan ince uzun yapısıyla öne çıkar.",
+      "Dünya'daki aktif yanardağların büyük kısmı Pasifik Okyanusu çevresindeki Ateş Çemberi'ndedir.",
+      "Fransa'nın kara sınırıyla komşu olduğu en uzun sınır hattı Almanya iledir."
+    ],
+    "yalanIndex": 2,
+    "aciklama": "Denizaşırı toprağı Fransız Guyanası nedeniyle Fransa'nın en uzun kara sınırı aslında Brezilya iledir."
+  },
+  {
+    "id": 23,
+    "kategori": "Coğrafya",
+    "zorluk": "zor",
+    "ifadeler": [
+      "Nil Nehri, tarih boyunca kuzeyden güneye doğru akarak Akdeniz'e ulaşır.",
+      "Alaska, 180. boylamı aştığı için ABD'nin hem en batıdaki hem en doğudaki eyaleti sayılır.",
+      "Vatikan, yüzölçümü ve nüfus bakımından dünyanın en küçük bağımsız devletidir."
+    ],
+    "yalanIndex": 0,
+    "aciklama": "Nil Nehri kuzeyden güneye değil, güneyden kuzeye doğru akar ve Mısır üzerinden Akdeniz'e dökülür."
+  },
+  {
+    "id": 24,
+    "kategori": "Coğrafya",
+    "zorluk": "zor",
+    "ifadeler": [
+      "Van Gölü, Türkiye'nin en büyük gölü ve dünyanın en büyük sodalı göllerinden biridir.",
+      "sviçre'nin anayasada yazılı resmî tek başkenti Zürih şehridir.",
+      "Grönland coğrafi olarak Kuzey Amerika'da yer alsa da siyasi olarak Danimarka'ya bağlıdır."
+    ],
+    "yalanIndex": 1,
+    "aciklama": "sviçre'nin anayasada tanımlı resmî bir başkenti yoktur; hükûmet merkezi ve fiili başkenti Bern'dir."
+  },
+  {
+    "id": 25,
+    "kategori": "Kültür & Yaşam",
+    "zorluk": "kolay",
+    "ifadeler": [
+      "Tetris oyunundaki her parça dört küçük kareden oluşur; adı da Yunanca 'dört' kökünden gelir.",
+      "Satrançta siyah veya beyaz tarafın yalnızca iki hamlede mat olabildiği 'Aptal Matı' vardır.",
+      "skoçya'nın resmî ulusal hayvanı kızıl geyiktir."
+    ],
+    "yalanIndex": 2,
+    "aciklama": "skoçya'nın resmî ulusal hayvanı mitolojik bir yaratık olan tek boynuzlu at (Unicorn) olarak kabul edilir."
+  },
+  {
+    "id": 26,
+    "kategori": "Kültür & Yaşam",
+    "zorluk": "kolay",
+    "ifadeler": [
+      "ngilizcede en sık kullanılan harf 'A' harfidir.",
+      "Kahve çekirdeği aslında kırmızımsı bir meyvenin içinden çıkarılan tohumdur.",
+      "Standart bir piyanoda 52 beyaz ve 36 siyah olmak üzere toplam 88 tuş bulunur."
+    ],
+    "yalanIndex": 0,
+    "aciklama": "ngiliz alfabesinde ve metinlerinde en sık kullanılan harf 'E' harfidir."
+  },
+  {
+    "id": 27,
+    "kategori": "Kültür & Yaşam",
+    "zorluk": "orta",
+    "ifadeler": [
+      "Olimpiyat bayrağındaki beş halka, beş kıtanın sporcularının buluşmasını simgeler.",
+      "Patates kızartması olan 'French Fries' adını Fransa'da icat edilmesinden almıştır.",
+      "Başlangıçtaki klasik Latin alfabesinde 'J' ve 'W' harfleri bulunmuyordu."
+    ],
+    "yalanIndex": 1,
+    "aciklama": "Yaygın tarihsel görüşe göre kökeni Belçika'dır; I. Dünya Savaşı'nda Fransızca konuşulan bölgede tadan Amerikalı askerler bu ismi yaymıştır."
+  },
+  {
+    "id": 28,
+    "kategori": "Kültür & Yaşam",
+    "zorluk": "orta",
+    "ifadeler": [
+      "Geleneksel Türk kahvesi, 2013'te UNESCO Somut Olmayan Kültürel Miras listesine girmiştir.",
+      "skambil destesinde 52 kart bulunur; bu sayı sıklıkla yıldaki 52 haftayla ilişkilendirilir.",
+      "LEGO markasının adı, kurucusunun ngilizce 'Let's Go' sloganından türetilmiştir."
+    ],
+    "yalanIndex": 2,
+    "aciklama": "LEGO adı Danca 'leg godt' ifadesinden gelir ve 'iyi oyna' anlamına gelir."
+  },
+  {
+    "id": 29,
+    "kategori": "Kültür & Yaşam",
+    "zorluk": "zor",
+    "ifadeler": [
+      "Beyaz çikolata yalnızca çok hafif kavrulmuş kakao çekirdekleri kullanıldığı için beyaz renktedir.",
+      "Oxford Sözlüğü 2015 yılında 'yılın kelimesi' olarak gülmekten ağlayan emojiyi seçmiştir.",
+      "1992'de gönderilen ilk SMS'in içeriğinde yalnızca 'Merry Christmas' yazıyordu."
+    ],
+    "yalanIndex": 0,
+    "aciklama": "Beyaz çikolatada kakao katısı/tozu bulunmaz; kakao yağı, süt bileşenleri ve şekerden üretilir."
+  },
+  {
+    "id": 30,
+    "kategori": "Kültür & Yaşam",
+    "zorluk": "zor",
+    "ifadeler": [
+      "Güney Kore'nin başkenti Seul'ün adının anlamlarından biri doğrudan 'başkent'tir.",
+      "Şarap şişelerindeki mantar tıpalar meşe ağaçlarının iç gövdesinin oyulmasıyla yapılır.",
+      "Klasik bir dart tahtasında tek atışta en yüksek puanı veren bölge 'üçlü 20' dilimidir."
+    ],
+    "yalanIndex": 1,
+    "aciklama": "Mantar tıpalar mantar meşesi ağacının kesilmeden soyulan kalın dış kabuğundan üretilir."
+  }
+]

@@ -1,0 +1,85 @@
+name: Android APK Build
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Bagimliliklari yukle
+        run: npm install --no-audit --no-fund
+
+      - name: Android projesini hazirla ve senkronize et
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+          if [ -n "$ANDROID_HOME" ]; then
+            echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          fi
+
+      - name: Ikon ve acilis ekrani PNG dosyalarini uret
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          rsvg-convert -w 1024 -h 1024 assets/icon-only.svg -o assets/icon-only.png
+          rsvg-convert -w 1024 -h 1024 assets/icon-foreground.svg -o assets/icon-foreground.png
+          rsvg-convert -w 1024 -h 1024 assets/icon-background.svg -o assets/icon-background.png
+          rsvg-convert -w 2732 -h 2732 assets/splash.svg -o assets/splash.png
+          cp assets/splash.png assets/splash-dark.png
+
+      - name: Android launcher ikonu ve koyu splash kaynaklarini olustur
+        run: |
+          npx capacitor-assets generate --android \
+            --iconBackgroundColor '#0f172a' \
+            --iconBackgroundColorDark '#0f172a' \
+            --splashBackgroundColor '#0b1120' \
+            --splashBackgroundColorDark '#0b1120'
+
+      - name: Android 12+ koyu acilis ekrani ve sistem cubugu temasini ayarla
+        run: |
+          mkdir -p android/app/src/main/res/values-v31
+          cat << 'EOF' > android/app/src/main/res/values-v31/styles.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme.NoActionBarLaunch" parent="AppTheme.NoActionBar">
+                  <item name="android:background">@drawable/splash</item>
+                  <item name="android:windowSplashScreenBackground">#0b1120</item>
+                  <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+                  <item name="android:statusBarColor">#0b1120</item>
+                  <item name="android:navigationBarColor">#0b1120</item>
+              </style>
+          </resources>
+          EOF
+
+      - name: Debug APK derle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: APK dosyasini yukle (Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: IkiDogruBirYalan-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

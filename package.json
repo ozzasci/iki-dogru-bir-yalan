@@ -1,0 +1,20 @@
+{
+  "name": "iki-dogru-bir-yalan",
+  "version": "1.1.0",
+  "description": "Iki Dogru Bir Yalan: Ilginc Bilgiler mobil oyunu",
+  "private": true,
+  "scripts": {
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/splash-screen": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.1.2"
+  }
+}

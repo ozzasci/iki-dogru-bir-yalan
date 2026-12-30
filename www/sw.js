@@ -1,4 +1,4 @@
-const CACHE_NAME = 'idby-v4';
+const CACHE_NAME = 'idby-v5';
 const ASSETS = [
   './',
   './index.html',
